@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001340-76D7-PandeyPatraCharacteristicCenterVertexTransitivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple connected undirected graph with at least two vertices. Write $L(G)=D(G)-A(G)$ for its Laplacian, where $D(G)$ is the diagonal degree matrix and $A(G)$ is the adjacency matrix. Let $\\mu(G)$ be the second-smallest eigenvalue of $L(G)$, counting multiplicities. A Fiedler vector is a nonzero real vector $Y$ indexed by $V(G)$ with $L(G)Y=\\mu(G)Y$.\n\nFor a Fiedler vector $Y$, a vertex $v$ is characteristic if $Y(v)=0$ and some neighbor $u$ satisfies $Y(u)\\ne 0$, or if some neighbor $u$ satisfies $Y(v)Y(u)<0$. The characteristic center $\\chi(G)$ consists of the vertices that are characteristic for at least one Fiedler vector.\n\nIf $\\chi(G)=V(G)$, must $G$ be vertex-transitive? In other words, must there be, for every $u,v\\in V(G)$, a graph automorphism $\\sigma$ with $\\sigma(u)=v$?",
+          "title": "Pandey and Patra’s question on characteristic centers and vertex transitivity",
+          "value": "The question asks whether the vertices detected by the second Laplacian eigenspace can cover the whole graph only when all vertices are equivalent under graph automorphisms."
+        },
+        "zh": {
+          "statement": "设 $G$ 为至少有两个顶点的有限简单连通无向图。记 $L(G)=D(G)-A(G)$ 为其拉普拉斯矩阵，其中 $D(G)$ 是以各顶点度数为对角元的对角矩阵，$A(G)$ 是邻接矩阵。记 $\\mu(G)$ 为 $L(G)$ 的第二小特征值，特征值按重数计。Fiedler 向量是以 $V(G)$ 为指标且满足 $L(G)Y=\\mu(G)Y$ 的非零实向量 $Y$。\n\n对 Fiedler 向量 $Y$，若 $Y(v)=0$ 且 $v$ 有邻点 $u$ 满足 $Y(u)\\ne 0$，或 $v$ 有邻点 $u$ 满足 $Y(v)Y(u)<0$，则称 $v$ 对于 $Y$ 是特征顶点。特征中心 $\\chi(G)$ 由对于至少一个 Fiedler 向量是特征顶点的所有顶点组成。\n\n若 $\\chi(G)=V(G)$，图 $G$ 是否必为顶点传递图？也就是说，对任意 $u,v\\in V(G)$，是否都存在图自同构 $\\sigma$ 满足 $\\sigma(u)=v$？",
+          "title": "Pandey 和 Patra 关于特征中心与顶点传递性的问题",
+          "value": "问题考察拉普拉斯矩阵第二小特征值的特征向量所确定的特征中心覆盖全图时，任意两个顶点是否都能由图自同构互相映射。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dinesh Pandey",
+          "Kamal Lochan Patra"
+        ],
+        "locator": "Question three point sixteen on page seven of section three point one. Definition three point nine on page six defines the characteristic center. Page five of the same section defines Fiedler vectors and characteristic vertices.",
+        "path": "README.md",
+        "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed the question and defined the characteristic center in their 2021 preprint.",
+        "revision": "416b98878b29c374c6b378b86ac114b28d20f3b6",
+        "sha256": "f339871859d19ce32bc942d185a4a2cce249d3c68ffb511f00fd8a7b7c3ba6d2"
+      },
+      "state": "preparing",
+      "target_digest": "4ab8be1ed1964afe3ecd51bbab5706ca87cf6d332c180180e026baeaac102fe8"
+    }
+  }
 }
