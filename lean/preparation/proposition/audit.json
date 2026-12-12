@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order two satisfies the lower bound. A one-vertex graph has no second eigenvalue and has a single automorphism orbit.",
+      "clause": "graph-domain",
+      "conclusion": "The size and connectivity hypotheses govern the implication whose conclusion is transitivity of graph automorphisms on vertices.",
+      "definitions": "Simple graphs have symmetric and irreflexive adjacency. Finite ordinal labels represent all finite vertex sets up to bijection.",
+      "dependencies": "The graph domain uses Mathlib finite ordinals, simple graphs and graph connectivity. Relabeling preserves the graph properties under review.",
+      "hypotheses": "The introduction fixes finite simple connected undirected graphs. At least two vertices give the second eigenvalue used on page five.",
+      "nonvacuity": "The graph with two vertices joined by an edge meets the size and connectivity conditions and has a full characteristic center.",
+      "quantifiers": "For every natural number and every simple graph on the corresponding finite ordinal, the size and connectivity conditions are hypotheses.",
+      "scope_and_credit": "The authors specify the graph domain in section one. Section three point one provides the spectral context for the size bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition gives zero at an isolated vertex. In the connected domain of order at least two, every vertex has a neighbor.",
+      "clause": "laplacian",
+      "conclusion": "The result is the diagonal degree contribution minus the sum of the adjacent coordinates, giving the coordinate of the source matrix product.",
+      "definitions": "An adjacent vertex contributes the coordinate at the base vertex minus its own coordinate. A nonadjacent vertex contributes zero.",
+      "dependencies": "The finite sum uses decidable adjacency and real subtraction. Symmetric adjacency supplies the usual undirected Laplacian.",
+      "hypotheses": "Simple undirected adjacency counts each neighbor once in the sum at each vertex. The vertex set is finite.",
+      "nonvacuity": "On the two-vertex edge with opposite unit coordinates, the operator gives twice each coordinate, in agreement with the matrix definition.",
+      "quantifiers": "The operator assigns a real coordinate to each vertex of each input vector, summing over all vertices of the enumerated graph.",
+      "scope_and_credit": "The degree and adjacency matrices and their difference are defined in section three point one, page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated second eigenvalue admits every nonzero vector in its eigenspace. The zero vector cannot witness an eigenvalue.",
+      "clause": "fiedler-vector",
+      "conclusion": "The least positive eigenvalue is the second-smallest counted with multiplicity, so all nonzero vectors of the corresponding eigenspace qualify.",
+      "definitions": "A vector is nonzero when some coordinate is nonzero. The eigen-equation holds at each vertex. The real symmetric Laplacian admits real eigenvectors.",
+      "dependencies": "The correspondence relies on the spectral properties of the real symmetric connected Laplacian. The target uses a real scalar comparison.",
+      "hypotheses": "Connectivity makes the zero eigenvalue simple and the Laplacian has nonnegative spectrum. Order at least two gives a second eigenvalue.",
+      "nonvacuity": "The graph consisting of an edge gives the eigenvalue two with coordinates one and minus one in its Fiedler eigenspace.",
+      "quantifiers": "The target chooses a positive real eigenvalue and compares it with every positive real eigenvalue witnessed by a nonzero eigenvector.",
+      "scope_and_credit": "On page five the authors define Fiedler vectors through the second-smallest eigenvalue of the Laplacian.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If both coordinates vanish, neither test holds. A zero at the given vertex with a nonzero neighbor satisfies the first test.",
+      "clause": "characteristic-vertex",
+      "conclusion": "The disjunction captures both ways for a vertex to be characteristic with respect to a fixed Fiedler vector.",
+      "definitions": "The first test requires zero at the given vertex and nonzero at the neighbor. The second test requires a strictly negative product.",
+      "dependencies": "The target uses adjacency, coordinate tests against zero, and real multiplication. Strict negativity preserves the opposite-sign condition.",
+      "hypotheses": "The vector must be Fiedler, and the graph adjacency relation must hold between the given vertex and its witness.",
+      "nonvacuity": "On the two-vertex edge with opposite Fiedler coordinates, each vertex witnesses the second test using its sole neighbor.",
+      "quantifiers": "For the given Fiedler vector and vertex there is an adjacent vertex witnessing at least one of the two coordinate tests.",
+      "scope_and_credit": "The two tests are the characteristic-vertex definition on page five of the authors’ preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different vectors for different vertices are allowed when the Fiedler eigenspace has dimension greater than one. A common witness is also allowed.",
+      "clause": "characteristic-center",
+      "conclusion": "Since characteristic membership applies to vertices of the graph, membership by all vertices is equivalent to equality with the vertex set.",
+      "definitions": "Membership in the union of characteristic sets is represented by existence of a Fiedler vector that makes the vertex characteristic.",
+      "dependencies": "The set union is expressed by an existential witness and uses the preceding Fiedler and characteristic-vertex predicates.",
+      "hypotheses": "The graph is connected and has at least two vertices. Each witness is a nonzero real eigenvector for the least positive eigenvalue.",
+      "nonvacuity": "The two Fiedler vectors in the authors’ four-cycle example give complementary characteristic sets whose union contains all four vertices.",
+      "quantifiers": "Each vertex may have its own Fiedler vector and witnessing neighbor. The full-center assumption ranges over every vertex.",
+      "scope_and_credit": "Definition 3.9 on page six defines the characteristic center for connected graphs using the union over Fiedler vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertex pairs are witnessed by the identity. Distinct vertex pairs must also be accommodated on the same graph.",
+      "clause": "transitivity-implication",
+      "conclusion": "The implication runs from full characteristic center to transitivity, which asks that the automorphism action have a single orbit on vertices.",
+      "definitions": "A graph isomorphism from the given graph to itself is a graph automorphism, a bijection preserving adjacency in both directions.",
+      "dependencies": "The conclusion uses Mathlib’s graph isomorphism type. The premise keeps the Fiedler and neighbor witnesses inside per-vertex membership.",
+      "hypotheses": "The implication retains the size, connectivity and full characteristic-center hypotheses of the question and its spectral definitions.",
+      "nonvacuity": "The two-vertex edge satisfies the full-center premise and its vertex swap handles both orders of the two distinct vertices.",
+      "quantifiers": "All vertices satisfy characteristic membership in the hypothesis. For every ordered pair, an automorphism must send the first vertex to the second.",
+      "scope_and_credit": "Pandey and Patra pose Question 3.16 on page seven. Theorem 3.15 on that page goes from vertex transitivity to full characteristic center.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e424c8e29df03fcd1f6d90a9c82342e23a543b4bcca8a965b485b9f68c64190f",
+  "repository": "lean4human/L4H-20261212-001340-76D7-PandeyPatraCharacteristicCenterVertexTransitivity",
+  "reviewer_operation": "site-review-OBDph_Rw4xXF_3d_nD03Z2cwLo77Bi4kPpZonULTN3M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the graph domain in the introduction, the Laplacian, Fiedler and characteristic-vertex definitions on page five, Definition 3.9 on page six, and the hypothesis and automorphism conclusion of Question 3.16 on page seven. Finite ordinal labeling and the coordinate formulation preserve the source domain. Simple zero eigenvalue and a nonnegative spectrum identify the least positive eigenvalue with the paper’s second-smallest eigenvalue. Per-vertex existential choice matches the defining union of characteristic sets.",
+  "source_digest": "f339871859d19ce32bc942d185a4a2cce249d3c68ffb511f00fd8a7b7c3ba6d2",
+  "target_id": "proposition"
+}
