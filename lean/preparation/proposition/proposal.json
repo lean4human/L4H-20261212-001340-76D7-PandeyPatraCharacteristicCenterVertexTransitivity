@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph is finite, simple, connected and undirected. It has at least two vertices so that its second-smallest Laplacian eigenvalue is defined.",
+      "id": "graph-domain",
+      "lean_fragment": "2 ≤ n → G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $L(G)=D(G)-A(G)$ for its Laplacian, where $D(G)$ is the diagonal degree matrix and $A(G)$ is the adjacency matrix.",
+      "id": "laplacian",
+      "lean_fragment": "let laplacian : (Fin n → ℝ) → (Fin n → ℝ) :=\n      fun x v => Finset.univ.sum (fun u : Fin n => if G.Adj v u then x v - x u else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mu(G)$ be the second-smallest eigenvalue of $L(G)$, counting multiplicities. A Fiedler vector is a nonzero real vector $Y$ indexed by $V(G)$ with $L(G)Y=\\mu(G)Y$.",
+      "id": "fiedler-vector",
+      "lean_fragment": "let eigenvector : ℝ → (Fin n → ℝ) → Prop :=\n      fun value x => (∃ v : Fin n, x v ≠ 0) ∧\n        ∀ v : Fin n, laplacian x v = value * x v\n    let fiedler : (Fin n → ℝ) → Prop :=\n      fun x => ∃ value : ℝ,\n        0 < value ∧ eigenvector value x ∧\n          ∀ (other : ℝ) (y : Fin n → ℝ), 0 < other → eigenvector other y → value ≤ other",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a Fiedler vector $Y$, a vertex $v$ is characteristic if $Y(v)=0$ and some neighbor $u$ satisfies $Y(u)\\ne 0$, or if some neighbor $u$ satisfies $Y(v)Y(u)<0$.",
+      "id": "characteristic-vertex",
+      "lean_fragment": "let characteristic : Fin n → Prop :=\n      fun v => ∃ x : Fin n → ℝ, fiedler x ∧\n        ∃ u : Fin n, G.Adj v u ∧ ((x v = 0 ∧ x u ≠ 0) ∨ x v * x u < 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The characteristic center $\\chi(G)$ consists of the vertices that are characteristic for at least one Fiedler vector.",
+      "id": "characteristic-center",
+      "lean_fragment": "let characteristic : Fin n → Prop :=\n      fun v => ∃ x : Fin n → ℝ, fiedler x ∧\n        ∃ u : Fin n, G.Adj v u ∧ ((x v = 0 ∧ x u ≠ 0) ∨ x v * x u < 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\chi(G)=V(G)$, must $G$ be vertex-transitive? In other words, must there be, for every $u,v\\in V(G)$, a graph automorphism $\\sigma$ with $\\sigma(u)=v$?",
+      "id": "transitivity-implication",
+      "lean_fragment": "(∀ v : Fin n, characteristic v) →\n        ∀ u v : Fin n, ∃ σ : SimpleGraph.Iso G G, σ u = v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-416b98878b29c374c6b378b86ac114b28d20f3b6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the full-center hypothesis by permitting a separate Fiedler vector and witnessing neighbor for each vertex. It expresses vertex transitivity by asking for an automorphism carrying any specified vertex to any other specified vertex.",
+      "credit": "Dinesh Pandey and Kamal Lochan Patra defined the characteristic center for connected graphs and posed this question in their 2021 preprint. Their preceding theorem establishes the implication from vertex transitivity to full coverage by the characteristic center.",
+      "motivation": "Different Fiedler vectors can select different characteristic vertices. Taking their union gives a well-defined vertex set and raises the question of whether coverage of the whole graph forces vertex transitivity.",
+      "statement": "Let $G$ be a finite simple connected undirected graph with at least two vertices. Write $L(G)=D(G)-A(G)$ for its Laplacian, where $D(G)$ is the diagonal degree matrix and $A(G)$ is the adjacency matrix. Let $\\mu(G)$ be the second-smallest eigenvalue of $L(G)$, counting multiplicities. A Fiedler vector is a nonzero real vector $Y$ indexed by $V(G)$ with $L(G)Y=\\mu(G)Y$.\n\nFor a Fiedler vector $Y$, a vertex $v$ is characteristic if $Y(v)=0$ and some neighbor $u$ satisfies $Y(u)\\ne 0$, or if some neighbor $u$ satisfies $Y(v)Y(u)<0$. The characteristic center $\\chi(G)$ consists of the vertices that are characteristic for at least one Fiedler vector.\n\nIf $\\chi(G)=V(G)$, must $G$ be vertex-transitive? In other words, must there be, for every $u,v\\in V(G)$, a graph automorphism $\\sigma$ with $\\sigma(u)=v$?",
+      "title": "Pandey and Patra’s question on characteristic centers and vertex transitivity"
+    },
+    "zh": {
+      "contribution": "形式化命题允许每个顶点分别选取一个 Fiedler 向量和一个见证邻点，从而表达全体顶点都属于特征中心。结论要求任给两个顶点，都有一个图自同构把第一个顶点送到第二个顶点。",
+      "credit": "Dinesh Pandey 和 Kamal Lochan Patra 在二〇二一年的预印本中定义了连通图的特征中心并提出此问。前一条定理证明顶点传递性可推出特征中心覆盖全图。",
+      "motivation": "不同的 Fiedler 向量可以选出不同的特征顶点。取这些特征顶点集的并得到图的特征中心。原作者询问特征中心覆盖全图是否足以推出顶点传递性。",
+      "statement": "设 $G$ 为至少有两个顶点的有限简单连通无向图。记 $L(G)=D(G)-A(G)$ 为其拉普拉斯矩阵，其中 $D(G)$ 是以各顶点度数为对角元的对角矩阵，$A(G)$ 是邻接矩阵。记 $\\mu(G)$ 为 $L(G)$ 的第二小特征值，特征值按重数计。Fiedler 向量是以 $V(G)$ 为指标且满足 $L(G)Y=\\mu(G)Y$ 的非零实向量 $Y$。\n\n对 Fiedler 向量 $Y$，若 $Y(v)=0$ 且 $v$ 有邻点 $u$ 满足 $Y(u)\\ne 0$，或 $v$ 有邻点 $u$ 满足 $Y(v)Y(u)<0$，则称 $v$ 对于 $Y$ 是特征顶点。特征中心 $\\chi(G)$ 由对于至少一个 Fiedler 向量是特征顶点的所有顶点组成。\n\n若 $\\chi(G)=V(G)$，图 $G$ 是否必为顶点传递图？也就是说，对任意 $u,v\\in V(G)$，是否都存在图自同构 $\\sigma$ 满足 $\\sigma(u)=v$？",
+      "title": "Pandey 和 Patra 关于特征中心与顶点传递性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001340-76D7-PandeyPatraCharacteristicCenterVertexTransitivity",
+  "review_scope": {
+    "boundary_cases": "At least two vertices are needed for the second Laplacian eigenvalue. A one-vertex graph is already vertex-transitive. Graphs of order two and graphs with a repeated second eigenvalue are in scope.",
+    "correspondence": {
+      "conclusion": "For each ordered pair of vertices, a graph automorphism carries the first vertex to the second. The proposition asserts the implication from full characteristic center to vertex transitivity.",
+      "correspondence": "The neighborhood sum agrees coordinatewise with the source Laplacian. Having a nonzero eigenvector at the least positive eigenvalue that witnesses one of the two adjacent-coordinate tests expresses the source definition of characteristic membership, vertex by vertex.",
+      "definitions": "The finite neighbor-difference sum is the degree matrix minus the adjacency matrix acting on a vector. The least positive eigenvalue is the second-smallest eigenvalue counted with multiplicity for connected graphs. The characteristic center is the union of the characteristic sets of the corresponding nonzero real eigenvectors.",
+      "hypotheses": "The target ranges over finite simple undirected graphs. The graph has at least two vertices, is connected, and all of its vertices belong to the characteristic center.",
+      "reviewer": "site-review-OBDph_Rw4xXF_3d_nD03Z2cwLo77Bi4kPpZonULTN3M",
+      "scope": "The proposition records the authors’ standalone Question 3.16. Theorem 3.15 establishes the implication from vertex transitivity to full characteristic center. Theorem 3.13 concerns block containment. Conjecture 3.25 concerns a center defined by subgraph counts.",
+      "source_statement": "Question 3.16 on page 7 of arXiv:2110.00738v1 asks whether a connected graph whose characteristic center equals its vertex set must be vertex-transitive."
+    },
+    "dependencies": "The target imports Mathlib for finite sets, real arithmetic, simple graphs, connectivity and graph isomorphisms. The spectral predicates are local. The spectral correspondence uses the nonnegative spectrum and simple zero eigenvalue of a connected Laplacian.",
+    "domains": "Every finite vertex set is in bijection with a finite ordinal of corresponding size. Lean simple graphs encode symmetric and irreflexive adjacency, and vectors have one real coordinate for each vertex.",
+    "nonvacuity": "The two-vertex graph with an edge has a Fiedler vector assigning opposite nonzero coordinates to its two vertices. Both vertices are characteristic for that vector.",
+    "preparer": "site-publication-416b98878b29c374c6b378b86ac114b28d20f3b6",
+    "reviewer": "site-review-OBDph_Rw4xXF_3d_nD03Z2cwLo77Bi4kPpZonULTN3M",
+    "source_sha256": "f339871859d19ce32bc942d185a4a2cce249d3c68ffb511f00fd8a7b7c3ba6d2",
+    "target_digest": "4ab8be1ed1964afe3ecd51bbab5706ca87cf6d332c180180e026baeaac102fe8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dinesh Pandey",
+      "Kamal Lochan Patra"
+    ],
+    "locator": "Question three point sixteen on page seven of section three point one. Definition three point nine on page six defines the characteristic center. Page five of the same section defines Fiedler vectors and characteristic vertices.",
+    "path": "README.md",
+    "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed the question and defined the characteristic center in their 2021 preprint.",
+    "revision": "416b98878b29c374c6b378b86ac114b28d20f3b6",
+    "sha256": "f339871859d19ce32bc942d185a4a2cce249d3c68ffb511f00fd8a7b7c3ba6d2"
+  },
+  "source_digest": "f339871859d19ce32bc942d185a4a2cce249d3c68ffb511f00fd8a7b7c3ba6d2",
+  "sources": {
+    "README.md": {
+      "sha256": "f339871859d19ce32bc942d185a4a2cce249d3c68ffb511f00fd8a7b7c3ba6d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    letI : DecidableRel G.Adj := fun v u => Classical.propDecidable (G.Adj v u)\n    let laplacian : (Fin n → ℝ) → (Fin n → ℝ) :=\n      fun x v => Finset.univ.sum (fun u : Fin n => if G.Adj v u then x v - x u else 0)\n    let eigenvector : ℝ → (Fin n → ℝ) → Prop :=\n      fun value x => (∃ v : Fin n, x v ≠ 0) ∧\n        ∀ v : Fin n, laplacian x v = value * x v\n    let fiedler : (Fin n → ℝ) → Prop :=\n      fun x => ∃ value : ℝ,\n        0 < value ∧ eigenvector value x ∧\n          ∀ (other : ℝ) (y : Fin n → ℝ), 0 < other → eigenvector other y → value ≤ other\n    let characteristic : Fin n → Prop :=\n      fun v => ∃ x : Fin n → ℝ, fiedler x ∧\n        ∃ u : Fin n, G.Adj v u ∧ ((x v = 0 ∧ x u ≠ 0) ∨ x v * x u < 0)\n    2 ≤ n → G.Connected →\n      (∀ v : Fin n, characteristic v) →\n        ∀ u v : Fin n, ∃ σ : SimpleGraph.Iso G G, σ u = v\n",
+    "state": "preparing",
+    "target_digest": "4ab8be1ed1964afe3ecd51bbab5706ca87cf6d332c180180e026baeaac102fe8"
+  },
+  "target_id": "proposition"
+}

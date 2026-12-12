@@ -24,6 +24,30 @@
           "value": "问题考察拉普拉斯矩阵第二小特征值的特征向量所确定的特征中心覆盖全图时，任意两个顶点是否都能由图自同构互相映射。"
         }
       },
+      "review": {
+        "boundary_cases": "At least two vertices are needed for the second Laplacian eigenvalue. A one-vertex graph is already vertex-transitive. Graphs of order two and graphs with a repeated second eigenvalue are in scope.",
+        "correspondence": {
+          "conclusion": "For each ordered pair of vertices, a graph automorphism carries the first vertex to the second. The proposition asserts the implication from full characteristic center to vertex transitivity.",
+          "correspondence": "The neighborhood sum agrees coordinatewise with the source Laplacian. Having a nonzero eigenvector at the least positive eigenvalue that witnesses one of the two adjacent-coordinate tests expresses the source definition of characteristic membership, vertex by vertex.",
+          "definitions": "The finite neighbor-difference sum is the degree matrix minus the adjacency matrix acting on a vector. The least positive eigenvalue is the second-smallest eigenvalue counted with multiplicity for connected graphs. The characteristic center is the union of the characteristic sets of the corresponding nonzero real eigenvectors.",
+          "hypotheses": "The target ranges over finite simple undirected graphs. The graph has at least two vertices, is connected, and all of its vertices belong to the characteristic center.",
+          "reviewer": "site-review-OBDph_Rw4xXF_3d_nD03Z2cwLo77Bi4kPpZonULTN3M",
+          "scope": "The proposition records the authors’ standalone Question 3.16. Theorem 3.15 establishes the implication from vertex transitivity to full characteristic center. Theorem 3.13 concerns block containment. Conjecture 3.25 concerns a center defined by subgraph counts.",
+          "source_statement": "Question 3.16 on page 7 of arXiv:2110.00738v1 asks whether a connected graph whose characteristic center equals its vertex set must be vertex-transitive."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, real arithmetic, simple graphs, connectivity and graph isomorphisms. The spectral predicates are local. The spectral correspondence uses the nonnegative spectrum and simple zero eigenvalue of a connected Laplacian.",
+        "domains": "Every finite vertex set is in bijection with a finite ordinal of corresponding size. Lean simple graphs encode symmetric and irreflexive adjacency, and vectors have one real coordinate for each vertex.",
+        "evidence": {
+          "audit_sha256": "f7186891298da0f10159e36741f6ea47f4ded3ccca6c020f1cea4fc5af5a0738",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e424c8e29df03fcd1f6d90a9c82342e23a543b4bcca8a965b485b9f68c64190f"
+        },
+        "nonvacuity": "The two-vertex graph with an edge has a Fiedler vector assigning opposite nonzero coordinates to its two vertices. Both vertices are characteristic for that vector.",
+        "preparer": "site-publication-416b98878b29c374c6b378b86ac114b28d20f3b6",
+        "reviewer": "site-review-OBDph_Rw4xXF_3d_nD03Z2cwLo77Bi4kPpZonULTN3M",
+        "source_sha256": "f339871859d19ce32bc942d185a4a2cce249d3c68ffb511f00fd8a7b7c3ba6d2",
+        "target_digest": "4ab8be1ed1964afe3ecd51bbab5706ca87cf6d332c180180e026baeaac102fe8"
+      },
       "source": {
         "authors": [
           "Dinesh Pandey",
@@ -35,7 +59,7 @@
         "revision": "416b98878b29c374c6b378b86ac114b28d20f3b6",
         "sha256": "f339871859d19ce32bc942d185a4a2cce249d3c68ffb511f00fd8a7b7c3ba6d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ab8be1ed1964afe3ecd51bbab5706ca87cf6d332c180180e026baeaac102fe8"
     }
   }
